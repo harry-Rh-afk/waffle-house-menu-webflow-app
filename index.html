@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Waffle House Menu Items, Estimated Prices and Calories</title>
+<meta name="description" content="Popular Waffle House menu items with estimated starting prices and calories, from the All-Star Special and waffles to hashbrown bowls and coffee.">
+<!-- After uploading, add your live URL here as the canonical, for example:
+<link rel="canonical" href="https://your-live-page-url/">
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  :root{
+    --red:#c8102e; --red-dark:#9c0c24; --ink:#211a17; --muted:#6d6159;
+    --line:#f0ddd6; --wash:#fdf3f0; --white:#fff;
+  }
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--white);color:var(--ink);
+    font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.7;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  img{display:block;max-width:100%}
+  a{color:var(--red-dark);font-weight:700;text-decoration-thickness:2px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  h1,h2,h3{font-family:"Oswald","Arial Narrow",sans-serif;line-height:1.12;margin:0;letter-spacing:.01em}
+  p{margin:0 0 16px}
+
+  /* helper bar: shown in Muse only, removed from the downloaded file */
+  #helper{background:#211a17;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between}
+  #helper p{margin:0;font-size:14px;line-height:1.5;max-width:640px;color:#e9ded8}
+  #helper strong{color:#fff}
+  #helper button{min-height:44px;border:0;border-radius:999px;background:var(--red);color:#fff;
+    font:700 15px "Public Sans",sans-serif;padding:10px 22px;cursor:pointer;white-space:nowrap}
+  #helper button:hover{background:var(--red-dark)}
+
+  .checker{height:14px;background:
+    repeating-conic-gradient(var(--red) 0% 25%, #fff 0% 50%) 0 0/28px 28px;
+    border-bottom:1px solid var(--line)}
+  header.site{max-width:1080px;margin:0 auto;padding:22px 22px 0;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between}
+  .brand{font-family:"Oswald",sans-serif;font-weight:700;font-size:21px;letter-spacing:.06em;text-transform:uppercase}
+  .brand span{color:var(--red)}
+  .site nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+  .site nav a{color:var(--ink);font-weight:600;font-size:14.5px;text-decoration:none;padding:8px 2px}
+  .site nav a:hover{color:var(--red)}
+
+  .hero{max-width:1080px;margin:0 auto;padding:44px 22px 10px;display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
+  .open{display:inline-block;border:2px solid var(--red);color:var(--red-dark);border-radius:999px;
+    font-family:"Oswald",sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:5px 14px;margin-bottom:18px}
+  h1{font-size:clamp(36px,5.4vw,58px);font-weight:700;text-transform:uppercase}
+  h1 em{font-style:normal;color:var(--red)}
+  .hero .lede{font-size:18.5px;color:#453a34;margin-top:18px}
+  .hero figure{margin:0}
+  .hero img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+  figcaption{font-size:13.5px;color:var(--muted);margin-top:9px;line-height:1.5}
+  .facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .facts div{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+  .facts b{display:block;font-family:"Oswald",sans-serif;font-size:19px;color:var(--red-dark);line-height:1.2}
+  .facts span{font-size:12.5px;color:var(--muted)}
+
+  main{max-width:1080px;margin:0 auto;padding:20px 22px 30px}
+  section{padding-top:46px}
+  .sec-head{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+  .sec-head h2{font-size:clamp(26px,3.4vw,34px);font-weight:600;text-transform:uppercase}
+  .sec-head::after{content:"";flex:1;height:3px;background:var(--red);border-radius:2px;opacity:.9}
+  .prose{max-width:760px}
+  h3{font-size:21px;font-weight:600;margin:28px 0 8px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:26px}
+  .card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+  .card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:7px;flex:1}
+  .card h3{margin:0;font-size:20px}
+  .card p{font-size:15px;color:#55473f;margin:0;flex:1}
+  .price-row{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;border-top:1px dashed var(--line);padding-top:12px;margin-top:6px}
+  .price{font-family:"Oswald",sans-serif;font-weight:700;font-size:21px;color:var(--red-dark)}
+  .price small{font-family:"Public Sans",sans-serif;font-weight:500;font-size:12px;color:var(--muted)}
+  .cal{font-size:13.5px;color:var(--muted);font-weight:600}
+
+  .board{background:var(--red);color:#fff;border-radius:20px;padding:34px 36px 28px;margin-top:26px}
+  .board h2{color:#fff}
+  .board .sec-head::after{background:#fff}
+  .board p{color:#ffe3e7;max-width:760px}
+  .menu-list{list-style:none;margin:22px 0 6px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .menu-list li{display:flex;align-items:baseline;gap:10px;padding:11px 0;border-bottom:1px solid rgba(255,255,255,.28)}
+  .menu-list .item{font-weight:600}
+  .menu-list .item span{display:block;font-size:13px;font-weight:400;color:#ffd3da;line-height:1.45}
+  .menu-list .dots{flex:1;border-bottom:2px dotted rgba(255,255,255,.55);min-width:18px}
+  .menu-list .amt{font-family:"Oswald",sans-serif;font-weight:700;font-size:18px;white-space:nowrap}
+  .board .fine{font-size:13.5px;color:#ffd3da;margin-top:16px}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:8px}
+  .split figure{margin:0}
+  .split img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;border:1px solid var(--line)}
+  ul.tips{margin:6px 0 0;padding:0;list-style:none}
+  ul.tips li{padding:12px 0 12px 34px;position:relative;border-bottom:1px solid var(--line)}
+  ul.tips li:last-child{border-bottom:0}
+  ul.tips li::before{content:"";position:absolute;left:2px;top:20px;width:14px;height:14px;border-radius:3px;background:var(--red)}
+  ul.tips b{color:var(--red-dark)}
+
+  details{border:1px solid var(--line);border-radius:14px;padding:4px 20px;margin-top:12px;background:#fff}
+  summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px;list-style-position:outside}
+  summary:hover{color:var(--red-dark)}
+  details p{color:#453a34;padding-bottom:8px}
+
+  .note{background:var(--wash);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-top:44px;font-size:15px;color:#55473f}
+  .note strong{color:var(--red-dark)}
+  footer{max-width:1080px;margin:34px auto 0;padding:22px 22px 44px;border-top:3px solid var(--red);
+    color:var(--muted);font-size:14px;display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+
+  @media(max-width:860px){
+    .hero{grid-template-columns:1fr;gap:28px;padding-top:32px}
+    .cards{grid-template-columns:1fr 1fr}
+    .menu-list{grid-template-columns:1fr}
+    .split{grid-template-columns:1fr;gap:24px}
+    .board{padding:26px 22px 22px}
+  }
+  @media(max-width:560px){
+    body{font-size:16px}
+    .cards{grid-template-columns:1fr}
+    .site nav{display:none}
+    section{padding-top:38px}
+  }
+</style>
+</head>
+<body>
+
+<div class="checker" aria-hidden="true"></div>
+<header class="site">
+  <div class="brand">Diner <span>Menu</span> Notes</div>
+  <nav aria-label="On this page">
+    <a href="#breakfast">Breakfast</a>
+    <a href="#prices">Price Board</a>
+    <a href="#hashbrowns">Hashbrowns</a>
+    <a href="#tips">Ordering Tips</a>
+    <a href="#faq">Questions</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div>
+    <span class="open">Served all day</span>
+    <h1>Popular Waffle House Menu Items, <em>Prices</em> and Calories</h1>
+    <p class="lede">The griddle does not care what time it is. A pecan waffle at midnight is as normal here as a two egg breakfast at sunrise, and that is exactly why people check the menu before they sit down. This page walks through the items most people order, what actually comes on the plate, and what each one is likely to cost.</p>
+    <div class="facts">
+      <div><b>From $2.65</b><span>drinks, estimated</span></div>
+      <div><b>From $5.20</b><span>a classic waffle, estimated</span></div>
+      <div><b>190 to 1,050</b><span>calories, side to full plate</span></div>
+    </div>
+  </div>
+  <figure>
+    <img referrerpolicy="no-referrer" src="https://wafflehouse-menu.net/wp-content/uploads/2026/04/All-Star-Special-768x768.webp" alt="All-Star Special breakfast plate with eggs, a waffle, meat and sides">
+    <figcaption>The All-Star Special: eggs, a waffle, meat and a starch on one plate, and still the order most first time visitors ask about.</figcaption>
+  </figure>
+</div>
+
+<main>
+  <section id="breakfast">
+    <div class="sec-head"><h2>Start With the Size of the Meal</h2></div>
+    <div class="prose">
+      <p>Menu names hide the details. One plate already includes toast and hashbrowns, while a cheaper looking item needs those sides added one by one. So decide how hungry you are first, then compare plates. A full breakfast is good value when it replaces three separate sides, and poor value when half of it goes cold.</p>
+      <p>If you want every section in one place before you choose, read the full <a href="https://wafflehouse-menu.net/">Waffle House menu with prices</a> and compare the breakfast plates, waffles, melts, bowls, sides and drinks side by side. The short list below covers the items people order most, with estimated starting prices and calories for each.</p>
+    </div>
+
+    <div class="cards">
+      <article class="card">
+        <img referrerpolicy="no-referrer" src="https://wafflehouse-menu.net/wp-content/uploads/2026/04/All-Star-Special-768x768.webp" alt="All-Star Special with eggs, waffle and breakfast meat">
+        <div class="body">
+          <h3>All-Star Special</h3>
+          <p>The complete sit down breakfast: eggs cooked your way, a waffle, your choice of breakfast meat, and grits, hashbrowns or tomatoes with toast. Built for a real appetite, not a light one.</p>
+          <div class="price-row"><span class="price">$12.10 <small>estimated starting price</small></span><span class="cal">1,050 calories</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img referrerpolicy="no-referrer" src="https://wafflehouse-menu.net/wp-content/uploads/2026/04/Apple-Cinnamon-Waffle-768x768.webp" alt="Golden apple cinnamon waffle on a white plate">
+        <div class="body">
+          <h3>Classic and Flavoured Waffles</h3>
+          <p>A thin, crisp edged waffle from the house batter, plain or with pecans, chocolate chips, peanut butter chips or apple cinnamon. One waffle with coffee is a meal on its own.</p>
+          <div class="price-row"><span class="price">$5.20 <small>estimated starting price</small></span><span class="cal">410 calories</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img referrerpolicy="no-referrer" src="https://wafflehouse-menu.net/wp-content/uploads/2026/04/Bacon-Egg-Cheese-Hashbrown-Bowl-768x768.webp" alt="Bacon, egg and cheese hashbrown bowl">
+        <div class="body">
+          <h3>Hashbrown Bowls</h3>
+          <p>The side dish promoted to the main dish. A double portion of hashbrowns under scrambled eggs, melted cheese and bacon, sausage, ham or chicken. Filling, and easy to share.</p>
+          <div class="price-row"><span class="price">$10.30 <small>estimated starting price</small></span><span class="cal">780 calories</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img referrerpolicy="no-referrer" src="https://wafflehouse-menu.net/wp-content/uploads/2026/04/Breakfast-Sandwiches-And-Texas-Melts-768x768.webp" alt="Texas melt sandwich on thick grilled toast">
+        <div class="body">
+          <h3>Sandwiches and Texas Melts</h3>
+          <p>Eggs, cheese and meat pressed between thick slices of grilled Texas toast. More than a snack, less than a full plate, and the safest order when you are eating on the move.</p>
+          <div class="price-row"><span class="price">$5.95 <small>estimated starting price</small></span><span class="cal">530 calories</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img referrerpolicy="no-referrer" src="https://wafflehouse-menu.net/wp-content/uploads/2026/04/BISCUIT-768x768.jpg" alt="Warm buttermilk biscuit">
+        <div class="body">
+          <h3>Biscuits and Light Plates</h3>
+          <p>A plain biscuit, a biscuit sandwich, or the simple egg breakfast with toast. The right size when you want something warm and quick without committing to a full plate.</p>
+          <div class="price-row"><span class="price">$3.15 <small>estimated starting price</small></span><span class="cal">400 calories</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <img referrerpolicy="no-referrer" src="https://wafflehouse-menu.net/wp-content/uploads/2026/04/Diner-Coffee-Regular-768x768.webp" alt="A mug of regular diner coffee">
+        <div class="body">
+          <h3>Coffee and Drinks</h3>
+          <p>Regular diner coffee, sweet tea, orange juice, milk and soft drinks. Drinks change both the bill and the calorie total, so count them before you add an extra side.</p>
+          <div class="price-row"><span class="price">$2.65 <small>estimated starting price</small></span><span class="cal">170 calories</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="prices">
+    <div class="board">
+      <div class="sec-head"><h2>The Price Board</h2></div>
+      <p>Many Waffle House restaurants are locally operated, so there is no single national price. Treat every number here as an estimated starting price for comparing choices, then confirm the current price at your own restaurant.</p>
+      <ul class="menu-list">
+        <li><span class="item">All-Star Special<span>Eggs, waffle, meat and a starch · 1,050 cal</span></span><span class="dots"></span><span class="amt">$12.10</span></li>
+        <li><span class="item">Hashbrown Bowls<span>Double hashbrowns, eggs and cheese · 780 cal</span></span><span class="dots"></span><span class="amt">$10.30</span></li>
+        <li><span class="item">Sandwiches and Texas Melts<span>Grilled Texas toast, eggs and cheese · 530 cal</span></span><span class="dots"></span><span class="amt">$5.95</span></li>
+        <li><span class="item">Egg Breakfast<span>Eggs your way with toast · 500 cal</span></span><span class="dots"></span><span class="amt">$5.90</span></li>
+        <li><span class="item">Toddle House Omelets<span>Three eggs, filled and folded · 910 cal</span></span><span class="dots"></span><span class="amt">$5.30</span></li>
+        <li><span class="item">Waffle<span>Plain, pecan, chocolate chip and more · 410 cal</span></span><span class="dots"></span><span class="amt">$5.20</span></li>
+        <li><span class="item">Hashbrowns<span>Scattered on the grill, toppings extra · 190 cal</span></span><span class="dots"></span><span class="amt">$3.15</span></li>
+        <li><span class="item">Sides<span>Grits, toast, biscuits and breakfast meats · 290 cal</span></span><span class="dots"></span><span class="amt">$3.15</span></li>
+        <li><span class="item">Biscuit<span>Plain or as a sandwich · 400 cal</span></span><span class="dots"></span><span class="amt">$3.15</span></li>
+        <li><span class="item">Beverages<span>Coffee, tea, juice and soft drinks · 170 cal</span></span><span class="dots"></span><span class="amt">$2.65</span></li>
+      </ul>
+      <p class="fine">All prices are estimated starting prices and vary by location, taxes and local operating costs. Final pricing is decided by the restaurant, so check the menu board or call ahead for the exact amount. Calories change when you add cheese, extra meat, sauces or toppings.</p>
+    </div>
+  </section>
+
+  <section id="hashbrowns">
+    <div class="sec-head"><h2>Hashbrowns, in Their Own Language</h2></div>
+    <div class="split">
+      <div>
+        <p>No order confuses a first time visitor like the hashbrowns. They arrive scattered on the grill by default, and every word you add puts something else on top. Smothered means sauteed onions. Covered means melted American cheese. Chunked adds diced ham, diced adds grilled tomatoes, peppered adds jalapeno peppers, capped adds mushrooms, topped adds chili, and country finishes the whole thing with sausage gravy.</p>
+        <p>Order two or three of those words and you have a side. Order all of them and you have a meal that two people can share. Each topping adds a little to the price and a little more to the calories, which is worth remembering before a full plate and a loaded side land on the same table.</p>
+        <h3>Omelets and the Middle of the Menu</h3>
+        <p>The Toddle House omelets sit between a light plate and a full breakfast: three eggs folded around cheese, ham, vegetables or chili, usually with toast and a side. For many people that middle ground, an omelet or a Texas melt, is the order that leaves nobody too full and nobody still hungry.</p>
+      </div>
+      <figure>
+        <img referrerpolicy="no-referrer" src="https://wafflehouse-menu.net/wp-content/uploads/2026/04/Beverages-768x768.webp" alt="Cold drinks served with a diner breakfast">
+        <figcaption>Sweet tea, juice and coffee are part of the order, not an afterthought. Count the drink when you count the bill.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="tips">
+    <div class="sec-head"><h2>Ordering Without Surprises</h2></div>
+    <div class="prose">
+      <ul class="tips">
+        <li><b>Read what the plate includes.</b> The cheaper item stops being cheaper once toast, cheese and a side are added one at a time.</li>
+        <li><b>Share the waffle.</b> Two people who both want a taste rarely need two full waffle plates. One waffle in the middle of the table usually settles it.</li>
+        <li><b>Watch the add ons.</b> Extra eggs, bacon, cheese, toppings and larger drinks move the final bill and the calories at the same time.</li>
+        <li><b>Ask about ingredients first.</b> Waffles, biscuits and toast can involve wheat, milk and egg, pecan items add tree nuts, and the grill is shared. With a serious allergy, tell the staff before anything is cooked.</li>
+        <li><b>Expect local prices.</b> The same plate can cost a little more or less one town over. Estimated starting prices are for planning, not a promise at the register.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-head"><h2>Questions People Ask</h2></div>
+    <div class="prose">
+      <details>
+        <summary>Is breakfast really served all day?</summary>
+        <p>Yes. Eggs, waffles, hashbrowns and breakfast plates come off the same griddle in the morning, the evening and the middle of the night, which is why the menu reads the same at every hour.</p>
+      </details>
+      <details>
+        <summary>What is the best value full meal?</summary>
+        <p>For a hungry person, the All-Star Special usually wins, because eggs, a waffle, meat and a starch arrive together for less than buying each piece separately. For a lighter appetite, an egg breakfast or a Texas melt is better value simply because you will finish it.</p>
+      </details>
+      <details>
+        <summary>Why do prices differ between restaurants?</summary>
+        <p>Many locations are locally operated, and local costs, taxes and promotions all move the numbers. That is why this page gives estimated starting prices instead of pretending one price fits every restaurant.</p>
+      </details>
+      <details>
+        <summary>How do I keep the calories down?</summary>
+        <p>Choose eggs with toast or a plain waffle, keep the hashbrowns plain instead of loaded, and drink coffee or water instead of a sweet drink. Cheese, gravy, chili and extra meat are where a light order quietly becomes a heavy one.</p>
+      </details>
+    </div>
+
+    <div class="note"><strong>Please note:</strong> This is an independent menu guide written by diner fans. It is not affiliated with, endorsed by, or officially connected to Waffle House, Inc. All prices are estimated starting prices, vary by location, and final pricing is decided by the restaurant, so call or check the menu board for the exact amount. Ingredient and allergen information can change, so confirm current details with restaurant staff before ordering.</div>
+  </section>
+</main>
+
+<footer>
+  <span>Diner Menu Notes, an independent guide for people who like to decide before they sit down.</span>
+  <span>Prices estimated, 2026</span>
+</footer>
+
+</body>
+</html>
